@@ -21,5 +21,35 @@ require_once(dirname(__FILE__).'/bootstrap.php');
 });
 \salodev\SocketServer::Start();
 ```
-
+ 
 This example is simple, some things are missing here. Json format is not validated. MySystem::Call() must be catched for exeptions, in order to keep your service online and serve a useful response to requester.
+Plus, requesting some file, may cause fatal error, that will put down your system. So how prevent it? Easy way is fork the process, also may be execute another programs. Both are viable with salodev wrappers.
+
+Forking:
+```php
+#!/usr/bin/php
+<?php
+require_once(dirname(__FILE__).'/bootstrap.php');
+
+\salodev\SocketServer::AddListener('127.0.0.1', '3000', function(\salodev\Socket $connection) {
+	$connection->readLine(function($content) use ($connection){
+		\salodev\Thread::Fork(function() use($content, $connection){
+			$json = json_decode($content);
+			if ($json==null) {
+				$connection->write('Bad json format: ' . $content);
+				$connection->close();
+			}
+			$command = $json->command;
+			$data    = $json->data;
+
+			// make fatal error:
+			$commandResponse = UnexistentClass::Call($command, $data);
+			$connection->write($commandResponse);
+			$connection->close();
+		});
+	});
+});
+\salodev\SocketServer::Start();
+```
+
+Yo will see fatal error logged in your server console, but service is available for new connections.
