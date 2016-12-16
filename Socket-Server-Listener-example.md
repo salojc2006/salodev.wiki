@@ -53,3 +53,32 @@ require_once(dirname(__FILE__).'/bootstrap.php');
 ```
 
 Yo will see fatal error logged in your server console, but service is available for new connections.
+
+It is not a good solution yet. When you need modify your application, will be need restart the service. Why? because application files are allocated on memmory. You need relocate it.
+So, what is the solution? Call to another program, into a new process, Let me show:
+
+```php
+\salodev\SocketServer::AddListener('127.0.0.1', '3000', function(\salodev\Socket $connection) {
+	$connection->readLine(function($content) use ($connection){
+		$json = json_decode($content);
+		if ($json==null) {
+			$connection->write('Bad json format: ' . $content);
+			$connection->close();
+		}
+		$wd = dirname(__FILE__);
+		$process = new \salodev\Process($wd.'/receiver.php ', $wd);
+		$process->write($content);
+		\salodev\Worker::AddTask(function($taskIndex) use ($process, $connection) {
+			$connection->write($process->read());
+			$connection->write($process->readError());
+			if (!$process->isRunning()) {
+				$connection->close();
+				\salodev\Worker::RemoveTask($taskIndex);
+			}
+		});
+	});
+});
+\salodev\SocketServer::Start();
+```
+Obviously, is just an example. I missed validation process response, that should be an JSON (for this case), but it demostrates how you can build two things isolated. In first place a socket service. In other instance, your application isolated of socket service. In addition this architecture allow you make tests from commnadline.
+Here the key is *isolating all things so as possible*.
