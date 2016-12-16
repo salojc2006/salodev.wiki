@@ -12,14 +12,6 @@ require_once(dirname(__FILE__).'/bootstrap.php');
 			$connection->write('Bad json format: ' . $content);
 			$connection->close();
 		}
-		if (empty($json->command) || empty($json->data)) {
-			$connection->write("message format must be as follow:\n");
-			$connection->write("{\n");
-			$connection->write("\t\"command\":\"someCommandName\",\n");
-			$connection->write("\t\"data\": { ... } \n");
-			$connection->write("} \n");
-			$connection->close();
-		}
 		$command = $json->command;
 		$data    = $json->data;
 		$commandResponse = MySystem::Call($command, $data);
