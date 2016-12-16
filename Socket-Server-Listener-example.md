@@ -21,3 +21,5 @@ require_once(dirname(__FILE__).'/bootstrap.php');
 });
 \salodev\SocketServer::Start();
 ```
+
+This example is simple, some things are missing here. Json format is not validated. MySystem::Call() must be catched for exeptions, in order to keep your service online and serve a useful response to requester.
