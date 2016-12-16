@@ -54,7 +54,7 @@ SocketServer::Start();
 
 Yo will see fatal error logged in your server console, but service is available for new connections.
 
-It is not a good solution yet. When you need modify your application, will be need restart the service. Why? because application files are allocated on memmory. You need relocate it.
+It is not a good solution yet. When you need modify your application, will be need restart the service. Why? because application files are allocated on memory. You need relocate it.
 So, what is the solution? Call to another program, into a new process, Let me show:
 
 ```php
