@@ -44,3 +44,22 @@ IO::ReadLine(function($line) {
 	}
 }, false);
 ```
+
+Finalmente agrego el arranque del Worker.
+```php
+SocketServer::Start();
+```
+
+Es importante que se inicie el ciclo del Worker. En este caso uso SocketServer::Start() ya que éste tiene que cargar tareas, y luego invoca a Worker::Start().
+
+Si quisiera leer la entrada estándar y no tengo un servidor de socket, claro que puedo. Entonces el ejemplo sería el siguiente:
+```php
+use salodev\Worker;
+use salodev\IO;
+IO::ReadLine(function($line) {
+    IO::WriteLine("Hi, you typed: {$line}");
+});
+Worker::Start();
+```
+
+Queda visto cómo se puede hacer un programa complejo sin que ésto signifique complicar el código.
