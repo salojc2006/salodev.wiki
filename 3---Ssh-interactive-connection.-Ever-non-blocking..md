@@ -23,7 +23,7 @@ $password = 'salomon';
 $ssh = new SSH($host, $port);
 $ssh->authUserPassword($username, $password);
 ```
-Antes de autenticarme debería verificar la huella del host, a fin de asegurarme estar conectado a un servidor conocido. para ello antes de autenticar debería llamar a `$ssh->checkFingerPrint($fingerprintHash);` que nos devolverá `true` o `false` según corresponda.
+Antes de autenticarme debería verificar la huella del host, a fin de asegurarme estar conectado a un servidor conocido. para ello antes de autenticar debería llamar a `$ssh->checkFingerPrint($fingerprintHash);` que me devolverá `true` o `false` según corresponda.
 
 El paso que sigue es solicitar interacción con el intérprete de comandos.
 La llamada al método `interact()` entrega una instancia de `\salodev\SSH\ShellStream`, un flujo que me permite leer y escribir.
