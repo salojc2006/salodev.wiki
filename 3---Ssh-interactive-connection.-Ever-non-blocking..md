@@ -11,8 +11,9 @@ $password = 'salomon';
 $ssh = new \salodev\SSH($host, $port);
 $ssh->authUserPassword($username, $password);
 ```
+Con el código escrito ya estoy en condiciones de interactuar con el intérprete de comandos.
+El siguiente código hace el trabajo:
 
-Con el código escrito ya estoy en condiciones de utilizar ssh para listar el directorio actual, o interactuar con el shell.
 ```php
 $shell = $ssh->interact();
 system("stty -icanon -echo");
