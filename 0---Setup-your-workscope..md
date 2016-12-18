@@ -45,4 +45,15 @@ spl_autoload_register(function($className) {
 ```
 
 en este archivo debes incluir todos los autoloaders que creas necesarios. Para todos mis repositorios bastará con con el que expongo.
-Ahora sí pudedes agregar un archivo `ejemplo1.php` y ejecutarlo con php.
+Ahora sí pudedes agregar un archivo `ejemplo1.php` en el raíz de la carpeta `tutorials` y ejecutarlo con php. PAra verificar que todo esté correctamente configurado, escribe el siguiente código:
+```php
+#!/usr/bin/php
+<?php
+require_once(dirname(__FILE__).'/bootstrap.php');
+\salodev\IO::WriteLine('HELLO WORLD!');
+```
+ahora agregar permiso de ejecución a tu archivo `ejemplo1.php`, y a continuación ejecutamos:
+```bash
+chmod +x ejemplo1.php
+./ejemplo1.php
+```
