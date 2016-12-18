@@ -41,6 +41,16 @@ Para que todo funcione, arranco el ciclo:
 Worker::Start();
 ```
 
+Te invito a probar listar directorios. Presta atencion a esto: lista un directorio y presiona dos veces `<TAB>` y verás cómo obtienes el mismo comportamiento que en una terminal de linux: te mostrará los directorios que están dentro.
+Prueba instalar midnight commander:
+```bash
+sudo apt-get install mc
+```
+
+Confirma la instalación y al finalizar tipea `mc` y presiona `<ENTER>`. Verás que puedes interactuar con mc.
+
+En cada mensaje desde y hacia ambos extremos (la terminal y el servicio ssh) está tu programa de PHP en el medio haciendo de "pasamanos". Esto no es muy útil, pero te permite ver cómo funciona la librería.
+
 ## Un programa completo.
 A continuación escribo un programa interactivo para conectarme a cualquier servidor mediante ssh.
 Claro está que no es de utilidad en sí. Pero el motivo por lo que lo expongo es para mostrar un flujo interactivo entre el usuario, PHP y la conexión ssh.
