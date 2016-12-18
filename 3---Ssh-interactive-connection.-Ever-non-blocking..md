@@ -14,7 +14,7 @@ use \salodev\IO;
 use \salodev\Worker;
 ```
 
-
+Ahora defino las variables para la conexión. Luego me conecto al servidor al instanciar SSH, y luego me autentico.
 ```php
 $host = '127.0.0.1';
 $port = 22;
@@ -23,6 +23,8 @@ $password = 'salomon';
 $ssh = new SSH($host, $port);
 $ssh->authUserPassword($username, $password);
 ```
+Antes de autenticarme debería verificar la huella del host, a fin de asegurarme estar conectado a un servidor conocido. para ello antes de autenticar debería llamar a `$ssh->checkFingerPrint($fingerprintHash);` que nos devolverá `true` o `false` según corresponda.
+
 El paso que sigue es solicitar interacción con el intérprete de comandos.
 La llamada al método `interact()` entrega una instancia de `\salodev\SSH\ShellStream`, un flujo que me permite leer y escribir.
 ```php
