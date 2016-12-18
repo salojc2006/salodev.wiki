@@ -17,7 +17,7 @@ La llamada al método `interact()` entrega una instancia de `\salodev\SSH\ShellS
 $shell = $ssh->interact();
 ```
 
-Ahora configuro la consola, para que mi programa reciba las pulsaciones del teclado, ya que por defecto recibirá el mensaje luego de presionar `<ENTER>`. Para hacerlo más sencillo utilizo system.
+Ahora configuro la consola, para que mi programa reciba las pulsaciones del teclado, ya que por defecto recibirá el mensaje luego de presionar `<ENTER>`. Para hacerlo más sencillo ejecuto un comando con `system()` que además apaga el echo del tty:
 ```php
 system("stty -icanon -echo");
 ```
