@@ -55,6 +55,12 @@ Para que todo funcione, arranco el ciclo:
 Worker::Start();
 ```
 
+Luego del start, agrego una línea para habilitar el echo de la consola:
+
+```php
+system("tput cnorm");
+```
+
 Te invito a probar listar directorios. Presta atencion a esto: lista un directorio y presiona dos veces `<TAB>` y verás cómo obtienes el mismo comportamiento que en una terminal de linux: te mostrará los directorios que están dentro.
 Prueba instalar midnight commander:
 ```bash
