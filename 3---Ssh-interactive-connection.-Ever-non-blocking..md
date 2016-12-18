@@ -1,4 +1,36 @@
-lalal
+He agregado la clase SSH que permite realizar conexiones interactivas a través de este protocolo.
+No es nada distinto de hacerlo con las libreías ssh2 de php, pero puesto que mi objetivo es escribir en modelo de objetos, y trabajar con operaciones no bloqueantes, es más fácil envolver las funciones en un modelo que además utilice el Worker.
+
+Lo básico.
+Conectarme a un servidor y autenticarme:
+```php
+$host = '127.0.0.1';
+$port = 22;
+$username = 'salomon';
+$password = 'salomon';
+$ssh = new \salodev\SSH($host, $port);
+$ssh->authUserPassword($username, $password);
+```
+
+Con el código escrito ya estoy en condiciones de utilizar ssh para listar el directorio actual, o interactuar con el shell.
+```php
+$shell = $ssh->interact();
+\salodev\IO::Read(function($input) use($shell) {
+    $shell->write($input);
+}, 4, false); // 4 bytes, !$readOneTime
+Worker::AddTask(function() {
+    IO::Write($shell->read());
+}, true);
+Worker::Start();
+```
+
+La llamada al método `interact()` entrega una instancia de `\salodev\SSH\ShellStream`, un flujo que me permite leer y escribir.
+
+Luego necesito recibir todas las lecturas del teclado y escribirlas en el flujo obtenido. Para eso utilizo la llamada a `\salodev\IO::Read()`. Al método le proporciono la función que se ejecuta, y dos parámetros adicionales: número de bytes a capturar por vez, y si el evento es de una vez o no. En este caso necesito que sea persistente.
+
+Me falta enviar a la salida estándar de mi proceso, la salida del flujo ssh. Para ello agrego una tarea al worker que lee el flujo y escribe en la salida estándar.
+
+Para que todo funcione, arranco el ciclo con `Worker::Start()`
 
 ```php
 require_once(dirname(__FILE__).'/bootstrap.php');
