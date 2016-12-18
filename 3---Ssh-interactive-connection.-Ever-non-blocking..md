@@ -11,30 +11,35 @@ $password = 'salomon';
 $ssh = new \salodev\SSH($host, $port);
 $ssh->authUserPassword($username, $password);
 ```
-Con el código escrito ya estoy en condiciones de interactuar con el intérprete de comandos.
-El siguiente código hace el trabajo:
-
+El paso que sigue es solicitar interacción con el intérprete de comandos.
+La llamada al método `interact()` entrega una instancia de `\salodev\SSH\ShellStream`, un flujo que me permite leer y escribir.
 ```php
 $shell = $ssh->interact();
+```
+
+Ahora configuro la consola, para que mi programa reciba las pulsaciones del teclado, ya que por defecto recibirá el mensaje luego de presionar `<ENTER>`. Para hacerlo más sencillo utilizo system.
+```php
 system("stty -icanon -echo");
+```
+
+Luego necesito recibir todas las lecturas del teclado y escribirlas en el flujo obtenido. Para eso utilizo la llamada a `\salodev\IO::Read()`. Al método le proporciono la función que se ejecuta, y dos parámetros adicionales: número de bytes a capturar por vez, y si el evento es de una vez o no. En este caso necesito que sea persistente.
+```php
 \salodev\IO::Read(function($input) use($shell) {
     $shell->write($input);
 }, 4, false); // 4 bytes, !$readOneTime
+```
+
+Envío la salida del flujo ssh a la salida estándar de mi proceso (a pantalla). Para ello agrego una tarea al worker que lee el flujo y escribe en la salida estándar.
+```php
 Worker::AddTask(function() {
     IO::Write($shell->read());
 }, true);
-Worker::Start();
 ```
 
-La llamada al método `interact()` entrega una instancia de `\salodev\SSH\ShellStream`, un flujo que me permite leer y escribir.
-
-La llamada a `system()` configura la consola, para que mi programa reciba las pulsaciones del teclado, ya que por defecto recibirá el mensaje luego de presionar `<ENTER>`.
-
-Luego necesito recibir todas las lecturas del teclado y escribirlas en el flujo obtenido. Para eso utilizo la llamada a `\salodev\IO::Read()`. Al método le proporciono la función que se ejecuta, y dos parámetros adicionales: número de bytes a capturar por vez, y si el evento es de una vez o no. En este caso necesito que sea persistente.
-
-Me falta enviar a la salida estándar de mi proceso, la salida del flujo ssh. Para ello agrego una tarea al worker que lee el flujo y escribe en la salida estándar.
-
-Para que todo funcione, arranco el ciclo con `Worker::Start()`
+Para que todo funcione, arranco el ciclo:
+```php
+Worker::Start();
+```
 
 ## Un programa completo.
 A continuación escribo un programa interactivo para conectarme a cualquier servidor mediante ssh.
