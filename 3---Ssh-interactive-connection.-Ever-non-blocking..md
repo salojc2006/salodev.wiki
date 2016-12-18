@@ -15,6 +15,7 @@ $ssh->authUserPassword($username, $password);
 Con el código escrito ya estoy en condiciones de utilizar ssh para listar el directorio actual, o interactuar con el shell.
 ```php
 $shell = $ssh->interact();
+system("stty -icanon -echo");
 \salodev\IO::Read(function($input) use($shell) {
     $shell->write($input);
 }, 4, false); // 4 bytes, !$readOneTime
@@ -25,6 +26,8 @@ Worker::Start();
 ```
 
 La llamada al método `interact()` entrega una instancia de `\salodev\SSH\ShellStream`, un flujo que me permite leer y escribir.
+
+La llamada a `system()` me permite configurar la consola, para que mi programa reciba las pulsaciones del teclado, ya que por defecto recibirá el mensaje luego de presionar `<ENTER>`.
 
 Luego necesito recibir todas las lecturas del teclado y escribirlas en el flujo obtenido. Para eso utilizo la llamada a `\salodev\IO::Read()`. Al método le proporciono la función que se ejecuta, y dos parámetros adicionales: número de bytes a capturar por vez, y si el evento es de una vez o no. En este caso necesito que sea persistente.
 
