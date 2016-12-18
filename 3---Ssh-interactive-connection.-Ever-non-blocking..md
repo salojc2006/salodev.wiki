@@ -2,13 +2,25 @@ He agregado la clase SSH que permite realizar conexiones interactivas a través 
 No es nada distinto de hacerlo con las libreías ssh2 de php, pero puesto que mi objetivo es escribir en modelo de objetos, y trabajar con operaciones no bloqueantes, es más fácil envolver las funciones en un modelo que además utilice el Worker.
 
 ## Lo básico.
-En pocas líneas voy a conectarme a un servidor y autenticarme. El código:
+Ahora escribiré un programa que se conecte a un servidor específico y me permita interactuar.
+
+Para comenzar incluyo lo necesario: El bootstra.php que contiene el autoloader, y luego las clases que voy a utilizar para no escibir las rutas en el código.
+```php
+#!/usr/bin/php5.6
+<?php 
+require_once(dirname(__FILE__).'/bootstrap.php');
+use \salodev\SSH;
+use \salodev\IO;
+use \salodev\Worker;
+```
+
+
 ```php
 $host = '127.0.0.1';
 $port = 22;
 $username = 'salomon';
 $password = 'salomon';
-$ssh = new \salodev\SSH($host, $port);
+$ssh = new SSH($host, $port);
 $ssh->authUserPassword($username, $password);
 ```
 El paso que sigue es solicitar interacción con el intérprete de comandos.
@@ -22,16 +34,16 @@ Ahora configuro la consola, para que mi programa reciba las pulsaciones del tecl
 system("stty -icanon -echo");
 ```
 
-Luego necesito recibir todas las lecturas del teclado y escribirlas en el flujo obtenido. Para eso utilizo la llamada a `\salodev\IO::Read()`. Al método le proporciono la función que se ejecuta, y dos parámetros adicionales: número de bytes a capturar por vez, y si el evento es de una vez o no. En este caso necesito que sea persistente.
+Luego necesito recibir todas las lecturas del teclado y escribirlas en el flujo obtenido. Para eso utilizo la llamada a `IO::Read()`. Al método le proporciono la función que se ejecuta, y dos parámetros adicionales: número de bytes a capturar por vez, y si el evento es de una vez o no. En este caso necesito que sea persistente.
 ```php
-\salodev\IO::Read(function($input) use($shell) {
+IO::Read(function($input) use($shell) {
     $shell->write($input);
 }, 4, false); // 4 bytes, !$readOneTime
 ```
 
 Envío la salida del flujo ssh a la salida estándar de mi proceso (a pantalla). Para ello agrego una tarea al worker que lee el flujo y escribe en la salida estándar.
 ```php
-Worker::AddTask(function() {
+Worker::AddTask(function() use($shell) {
     IO::Write($shell->read());
 }, true);
 ```
@@ -51,7 +63,7 @@ Confirma la instalación y al finalizar tipea `mc` y presiona `<ENTER>`. Verás 
 
 En cada mensaje desde y hacia ambos extremos (la terminal y el servicio ssh) está tu programa de PHP en el medio haciendo de "pasamanos". Esto no es muy útil, pero te permite ver cómo funciona la librería.
 
-## Un programa completo.
+## Un programa más interactivo.
 A continuación escribo un programa interactivo para conectarme a cualquier servidor mediante ssh.
 Claro está que no es de utilidad en sí. Pero el motivo por lo que lo expongo es para mostrar un flujo interactivo entre el usuario, PHP y la conexión ssh.
 
