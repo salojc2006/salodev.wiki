@@ -1,8 +1,8 @@
 He agregado la clase SSH que permite realizar conexiones interactivas a través de este protocolo.
 No es nada distinto de hacerlo con las libreías ssh2 de php, pero puesto que mi objetivo es escribir en modelo de objetos, y trabajar con operaciones no bloqueantes, es más fácil envolver las funciones en un modelo que además utilice el Worker.
 
-Lo básico.
-Conectarme a un servidor y autenticarme:
+## Lo básico.
+En pocas líneas voy a conectarme a un servidor y autenticarme. El código:
 ```php
 $host = '127.0.0.1';
 $port = 22;
@@ -31,6 +31,9 @@ Luego necesito recibir todas las lecturas del teclado y escribirlas en el flujo 
 Me falta enviar a la salida estándar de mi proceso, la salida del flujo ssh. Para ello agrego una tarea al worker que lee el flujo y escribe en la salida estándar.
 
 Para que todo funcione, arranco el ciclo con `Worker::Start()`
+
+## Un programa completo.
+A continuación escribo un programa interactivo para conectarme a cualquier servidor mediante ssh:
 
 ```php
 require_once(dirname(__FILE__).'/bootstrap.php');
