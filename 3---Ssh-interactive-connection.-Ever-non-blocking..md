@@ -27,7 +27,7 @@ Worker::Start();
 
 La llamada al método `interact()` entrega una instancia de `\salodev\SSH\ShellStream`, un flujo que me permite leer y escribir.
 
-La llamada a `system()` me permite configurar la consola, para que mi programa reciba las pulsaciones del teclado, ya que por defecto recibirá el mensaje luego de presionar `<ENTER>`.
+La llamada a `system()` configura la consola, para que mi programa reciba las pulsaciones del teclado, ya que por defecto recibirá el mensaje luego de presionar `<ENTER>`.
 
 Luego necesito recibir todas las lecturas del teclado y escribirlas en el flujo obtenido. Para eso utilizo la llamada a `\salodev\IO::Read()`. Al método le proporciono la función que se ejecuta, y dos parámetros adicionales: número de bytes a capturar por vez, y si el evento es de una vez o no. En este caso necesito que sea persistente.
 
@@ -36,7 +36,8 @@ Me falta enviar a la salida estándar de mi proceso, la salida del flujo ssh. Pa
 Para que todo funcione, arranco el ciclo con `Worker::Start()`
 
 ## Un programa completo.
-A continuación escribo un programa interactivo para conectarme a cualquier servidor mediante ssh:
+A continuación escribo un programa interactivo para conectarme a cualquier servidor mediante ssh.
+Claro está que no es de utilidad en sí. Pero el motivo por lo que lo expongo es para mostrar un flujo interactivo entre el usuario, PHP y la conexión ssh.
 
 ```php
 require_once(dirname(__FILE__).'/bootstrap.php');
